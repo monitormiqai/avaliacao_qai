@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{font-family:Inter,system-ui,sans-serif;color:#17243b;background:#f2f5f8;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#eef3f7,#f8fafc)}
-.shell{width:min(100% - 32px,760px);margin:0 auto;padding:24px 0 22px}
-.brand{display:flex;align-items:center;justify-content:center;margin:0 auto 22px;min-height:90px}
-.brand img{display:block;width:min(100%,360px);height:auto;max-height:125px;object-fit:contain}
+.shell{width:min(100% - 32px,760px);margin:24px auto 0;padding:0 0 22px}
+.brand{display:flex;align-items:center;justify-content:flex-start;margin:0 0 28px;padding:0 0 20px;border-bottom:1px solid #edf1f4}
+.brand img{display:block;width:min(100%,250px);height:auto;max-height:86px;object-fit:contain;object-position:left center}
 .panel{background:#fff;border:1px solid #e3e9ef;border-radius:22px;padding:clamp(24px,6vw,42px);box-shadow:0 18px 55px #1b35520c}
 [hidden]{display:none!important}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:#249a8a;margin:0 0 14px}
 h1,h2{color:#142541;line-height:1.15;letter-spacing:-.04em;margin:0 0 16px}h1{font-size:clamp(30px,6vw,43px)}h2{font-size:clamp(25px,5vw,34px)}
@@ -24,4 +24,4 @@ button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#142c4c;color
 .interest{border-top:1px solid #e7edf1;padding-top:20px;margin-top:22px}.compact{margin:14px 0}.compact .answer{font-size:13px;padding:12px 14px}
 .save-status{font-size:12px;color:#68788b;min-height:18px}
 footer{text-align:center;color:#8793a2;font-size:11px;line-height:1.6;padding:20px 12px}
-@media(max-width:480px){.shell{width:min(100% - 20px,760px);padding-top:12px}.brand{min-height:70px;margin-bottom:14px}.brand img{width:min(88%,300px);max-height:95px}.panel{border-radius:17px}.nav button{min-width:0;flex:1}.insight,.monitoring{padding:16px}}
+@media(max-width:480px){.shell{width:min(100% - 20px,760px);margin-top:12px}.panel{border-radius:17px}.brand{margin-bottom:22px;padding-bottom:15px}.brand img{width:min(78%,220px);max-height:72px}.nav button{min-width:0;flex:1}.insight,.monitoring{padding:16px}}
