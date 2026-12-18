@@ -10,7 +10,7 @@ const questions = [
  {key:"persistent_odors",text:"Você percebe odores persistentes e incomuns nesse ambiente?",options:[["no","Não"],["occasionally","Ocasionalmente"],["frequently","Frequentemente"]]},
  {key:"dust_accumulation",text:"Você percebe acúmulo frequente de poeira nesse ambiente?",options:[["no","Não"],["sometimes","Às vezes"],["frequently","Frequentemente"],["unknown","Não sei informar"]]}
 ];
-const state = {index:0,answers:{},interest:null};
+const state = {index:0,answers:{},interest:null,submitted:false};
 const $ = id => document.getElementById(id);
 const sections = ["intro","quiz","result"];
 function show(id){sections.forEach(x=>$(x).hidden=x!==id)}
@@ -58,11 +58,15 @@ function relevantMonitoring(a){
  return items.length?items.join("; ")+".":"O MIQAI acompanha parâmetros como temperatura, umidade, CO₂ e partículas em suspensão.";
 }
 async function saveResponses(category){
+ if(state.submitted)return;
  const payload={questionnaire_version:"v1",...state.answers,result_category:category,commercial_interest:state.interest};
  $("save-status").textContent="Registrando sua avaliação…";
  try{
   const response=await fetch(`${SUPABASE_URL}/rest/v1/assessment_responses`,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Prefer":"return=minimal"},body:JSON.stringify(payload)});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
+  state.submitted=true;
+  document.querySelectorAll("#interest-options .answer").forEach(b=>b.disabled=true);
+  $("skip-interest").disabled=true;
   $("save-status").textContent="Avaliação registrada. Obrigado por participar.";
  }catch(error){console.error("Falha ao registrar avaliação:",error);$("save-status").textContent="Não foi possível registrar as respostas agora. Seu resultado continua disponível.";}
 }
@@ -73,4 +77,4 @@ $("start").addEventListener("click",()=>{show("quiz");renderQuestion()});
 $("back").addEventListener("click",()=>{if(state.index>0){state.index--;renderQuestion()}});
 $("next").addEventListener("click",()=>{if(!state.answers[questions[state.index].key])return;if(state.index<questions.length-1){state.index++;renderQuestion()}else renderResult()});
 $("skip-interest").addEventListener("click",()=>saveResponses(classify(state.answers)));
-$("restart").addEventListener("click",()=>{state.index=0;state.answers={};state.interest=null;show("intro")});
+$("restart").addEventListener("click",()=>{state.index=0;state.answers={};state.interest=null;state.submitted=false;show("intro")});
