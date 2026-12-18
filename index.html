@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d35">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Avaliação de percepção ambiental MIQAI.">
   <title>Avaliação do ambiente | MIQAI</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
-    <header class="brand"><span class="brand-mark">M</span><span>MIQAI</span></header>
+    <header class="brand"><img src="assets/logo-miqai.webp" alt="MIQAI — Monitoramento Inteligente da Qualidade do Ar Interior"></header>
     <section id="intro" class="panel">
       <p class="eyebrow">PERCEPÇÃO AMBIENTAL</p>
       <h1>Como você percebe o ambiente?</h1>
-      <p class="lead">Responda a algumas perguntas sobre o local. Ao final, você verá uma síntese baseada exclusivamente na sua percepção.</p>
-      <p class="notice">Esta avaliação não realiza medições nem diagnóstico da qualidade do ar.</p>
+      <p class="lead">Queremos entender como você percebe o espaço no dia a dia. Responda a algumas perguntas rápidas. Ao final, vamos reunir suas respostas em uma leitura simples, com informações sobre os aspectos que podem merecer mais atenção.</p>
+      <p class="notice">Esta avaliação considera sua percepção. Ela não realiza medições nem determina, por si só, a qualidade do ar do ambiente.</p>
       <button id="start" class="primary">Começar avaliação <span aria-hidden="true">→</span></button>
     </section>
     <section id="quiz" class="panel" hidden>
@@ -31,7 +31,14 @@
       <span id="result-tag" class="result-tag"></span>
       <h1 id="result-title"></h1>
       <p id="result-copy" class="lead"></p>
-      <div class="monitoring"><h3>O que o MIQAI pode acompanhar?</h3><p id="monitoring-copy"></p></div>
+      <div class="insight">
+        <h3>O que suas respostas podem indicar?</h3>
+        <p id="interpretation-copy"></p>
+      </div>
+      <div class="monitoring">
+        <h3>Como o MIQAI pode ajudar?</h3>
+        <p id="monitoring-copy"></p>
+      </div>
       <p class="notice">Esta avaliação considera apenas as percepções informadas por você. Não realiza medições, não identifica contaminantes e não substitui uma avaliação instrumental.</p>
       <div class="interest">
         <h3>Gostaria de conhecer uma solução que acompanha continuamente as condições da qualidade do ar do seu ambiente?</h3>
