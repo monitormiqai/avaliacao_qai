@@ -46,8 +46,8 @@ function renderResult(){
  };
  const c=content[category];$("result-tag").textContent=c.tag;$("result-title").textContent=c.title;$("result-copy").textContent=c.copy;$("monitoring-copy").textContent=c.monitor;
  $("interest-options").replaceChildren();
- [["yes","Sim, gostaria de conhecer."],["maybe","Talvez, quero saber mais."],["no","Não tenho interesse no momento."]].forEach(([v,l])=>{const b=document.createElement("button");b.type="button";b.className="answer"+(state.interest===v?" selected":"");b.textContent=l;b.addEventListener("click",()=>{state.interest=v;renderInterest()});$("interest-options").append(b)});
- show("result");saveResponses(category);
+ [["yes","Sim, gostaria de conhecer."],["maybe","Talvez, quero saber mais."],["no","Não tenho interesse no momento."]].forEach(([v,l])=>{const b=document.createElement("button");b.type="button";b.className="answer"+(state.interest===v?" selected":"");b.textContent=l;b.addEventListener("click",()=>{state.interest=v;renderInterest();saveResponses(classify(state.answers))});$("interest-options").append(b)});
+ show("result");$("save-status").textContent="Escolha uma opção ou pule a pergunta para concluir.";
 }
 function relevantMonitoring(a){
  const items=[];
@@ -72,4 +72,5 @@ function renderInterest(){
 $("start").addEventListener("click",()=>{show("quiz");renderQuestion()});
 $("back").addEventListener("click",()=>{if(state.index>0){state.index--;renderQuestion()}});
 $("next").addEventListener("click",()=>{if(!state.answers[questions[state.index].key])return;if(state.index<questions.length-1){state.index++;renderQuestion()}else renderResult()});
+$("skip-interest").addEventListener("click",()=>saveResponses(classify(state.answers)));
 $("restart").addEventListener("click",()=>{state.index=0;state.answers={};state.interest=null;show("intro")});
