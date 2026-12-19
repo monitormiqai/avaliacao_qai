@@ -1,35 +1,35 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="AvaliaÃ§Ã£o de percepÃ§Ã£o ambiental MIQAI.">
-  <title>AvaliaÃ§Ã£o do ambiente | MIQAI</title>
+  <meta name="description" content="Avaliação de percepção ambiental MIQAI.">
+  <title>Avaliação do ambiente | MIQAI</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
     <section id="intro" class="panel">
-      <header class="brand"><img src="assets/logo-miqai.jpg" alt="MIQAI â€” Monitoramento Inteligente da Qualidade do Ar Interior"></header>
-      <p class="eyebrow">PERCEPÃ‡ÃƒO AMBIENTAL</p>
-      <h1>Como vocÃª percebe o ambiente?</h1>
-      <p class="lead">Queremos entender como vocÃª percebe o espaÃ§o no dia a dia. Responda a algumas perguntas rÃ¡pidas. Ao final, vamos reunir suas respostas em uma leitura simples, com informaÃ§Ãµes sobre os aspectos que podem merecer mais atenÃ§Ã£o.</p>
-      <p class="notice">Esta avaliaÃ§Ã£o considera sua percepÃ§Ã£o. Ela nÃ£o realiza mediÃ§Ãµes nem determina, por si sÃ³, a qualidade do ar do ambiente.</p>
-      <button id="start" class="primary">ComeÃ§ar avaliaÃ§Ã£o <span aria-hidden="true">â†’</span></button>
+      <header class="brand"><img src="assets/logo-miqai.jpg" alt="MIQAI — Monitoramento Inteligente da Qualidade do Ar Interior"></header>
+      <p class="eyebrow">PERCEPÇÃO AMBIENTAL</p>
+      <h1>Como você percebe o ambiente?</h1>
+      <p class="lead">Queremos entender como você percebe o espaço no dia a dia. Responda a algumas perguntas rápidas. Ao final, vamos reunir suas respostas em uma leitura simples, com informações sobre os aspectos que podem merecer mais atenção.</p>
+      <p class="notice">Esta avaliação considera sua percepção. Ela não realiza medições nem determina, por si só, a qualidade do ar do ambiente.</p>
+      <button id="start" class="primary">Começar avaliação <span aria-hidden="true">→</span></button>
     </section>
     <section id="quiz" class="panel" hidden>
-      <header class="brand"><img src="assets/logo-miqai.jpg" alt="MIQAI â€” Monitoramento Inteligente da Qualidade do Ar Interior"></header>
+      <header class="brand"><img src="assets/logo-miqai.jpg" alt="MIQAI — Monitoramento Inteligente da Qualidade do Ar Interior"></header>
       <div class="progress-head"><span id="step-label">Pergunta 1 de 7</span><span id="percent">14%</span></div>
       <div class="progress"><span id="progress-fill"></span></div>
-      <p class="eyebrow">AVALIAÃ‡ÃƒO DO AMBIENTE</p>
+      <p class="eyebrow">AVALIAÇÃO DO AMBIENTE</p>
       <h2 id="question"></h2>
       <div id="answers" class="answers"></div>
       <div class="nav"><button id="back" class="secondary">Voltar</button><button id="next" class="primary" disabled>Continuar</button></div>
     </section>
     <section id="result" class="panel" hidden aria-live="polite">
-      <header class="brand"><img src="assets/logo-miqai.jpg" alt="MIQAI â€” Monitoramento Inteligente da Qualidade do Ar Interior"></header>
-      <p class="eyebrow">SUA PERCEPÃ‡ÃƒO DO AMBIENTE</p>
+      <header class="brand"><img src="assets/logo-miqai.jpg" alt="MIQAI — Monitoramento Inteligente da Qualidade do Ar Interior"></header>
+      <p class="eyebrow">SUA PERCEPÇÃO DO AMBIENTE</p>
       <span id="result-tag" class="result-tag"></span>
       <h1 id="result-title"></h1>
       <p id="result-copy" class="lead"></p>
@@ -41,16 +41,16 @@
         <h3>Como o MIQAI pode ajudar?</h3>
         <p id="monitoring-copy"></p>
       </div>
-      <p class="notice">Esta avaliaÃ§Ã£o considera apenas as percepÃ§Ãµes informadas por vocÃª. NÃ£o realiza mediÃ§Ãµes, nÃ£o identifica contaminantes e nÃ£o substitui uma avaliaÃ§Ã£o instrumental.</p>
+      <p class="notice">Esta avaliação considera apenas as percepções informadas por você. Não realiza medições, não identifica contaminantes e não substitui uma avaliação instrumental.</p>
       <div class="interest">
-        <h3>Gostaria de conhecer uma soluÃ§Ã£o que acompanha continuamente as condiÃ§Ãµes da qualidade do ar do seu ambiente?</h3>
+        <h3>Gostaria de conhecer uma solução que acompanha continuamente as condições da qualidade do ar do seu ambiente?</h3>
         <div id="interest-options" class="answers compact"></div>
         <button id="skip-interest" class="secondary" type="button">Pular esta pergunta</button>
       </div>
       <p id="save-status" class="save-status" role="status"></p>
-      <button id="restart" class="secondary">Refazer avaliaÃ§Ã£o</button>
+      <button id="restart" class="secondary">Refazer avaliação</button>
     </section>
-    <footer>MIQAI Â· Monitoramento inteligente da qualidade do ar interior</footer>
+    <footer>MIQAI · Monitoramento inteligente da qualidade do ar interior</footer>
   </main>
   <script src="app.js"></script>
 </body>
